@@ -10,3 +10,5 @@ audio_cache/
 .env
 "@ | Out-File -FilePath .gitignore -Encoding utf8
 *.pt
+
+test/
