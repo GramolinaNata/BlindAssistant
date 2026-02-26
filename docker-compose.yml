@@ -1,0 +1,56 @@
+services:
+  blind_assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: blind_assistant_server
+    hostname: blind-assistant
+    
+    # Порты
+    ports:
+      - "5000:5000"
+    
+    # Переменные окружения
+    environment:
+      # Подключение к вашей существующей PostgreSQL БД
+      DB_NAME: blind_app
+      DB_USER: postgres
+      DB_PASSWORD: 12345
+      DB_HOST: host.docker.internal
+      DB_PORT: 5432
+      
+      # Flask настройки
+      FLASK_ENV: production
+      FLASK_DEBUG: 0
+      PYTHONUNBUFFERED: 1
+      
+      # Тайм-зона
+      TZ: Asia/Almaty
+    
+    # Подключение файлов с хост-машины
+    volumes:
+      # Кэш аудио файлов
+      - ./audio_cache:/app/audio_cache
+      
+      # Логи
+      - ./logs:/app/logs
+    
+    # Политика перезапуска
+    restart: unless-stopped
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/test_connection"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    
+    # Сеть
+    networks:
+      - blind_assistant_network
+
+# Создаём сеть
+networks:
+  blind_assistant_network:
+    driver: bridge

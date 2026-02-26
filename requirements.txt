@@ -1,0 +1,31 @@
+# Core ML/CV
+torch>=2.0.0
+opencv-python-headless>=4.8.1
+numpy>=1.24.0
+ultralytics>=8.0.0
+
+# Web Framework
+flask>=3.0.0
+flask-cors==4.0.0
+werkzeug>=3.0.0
+
+# Database
+psycopg2-binary>=2.9.6
+
+# Audio Processing
+gtts>=2.4.0
+pydub>=0.25.1
+SpeechRecognition>=3.10.0
+
+# Text Processing
+langdetect>=1.0.9
+
+# API Documentation
+flasgger>=0.9.7
+
+# Push Notifications
+firebase-admin>=6.0.0
+
+# Utilities
+requests>=2.31.0
+python-dateutil>=2.8.2

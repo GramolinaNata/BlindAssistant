@@ -1,0 +1,17 @@
+
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+audio_cache/
+temp_*.aac
+temp_*.wav
+annotated_*.jpg
