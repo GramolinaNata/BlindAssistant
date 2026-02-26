@@ -6,5 +6,7 @@ __pycache__/
 audio_cache/
 *.wav
 *.mp3
+*.pt
 .env
 "@ | Out-File -FilePath .gitignore -Encoding utf8
+*.pt
