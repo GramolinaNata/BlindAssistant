@@ -1,14 +1,36 @@
-@"
-venv/
+# @"
+# venv/
+# __pycache__/
+# *.pyc
+# *.pyo
+# audio_cache/
+# *.wav
+# *.mp3
+# *.pt
+# .env
+# "@ | Out-File -FilePath .gitignore -Encoding utf8
+# *.pt
+
+# test/
+
 __pycache__/
 *.pyc
 *.pyo
+.venv/
+venv/
+env/
+.env
+*.log
 audio_cache/
+temp_*
+annotated_*.jpg
+registered_faces/
+anomaly_models/
+.idea/
+.vscode/
+*.pkl
+*.pt
+output.txt
 *.wav
 *.mp3
-*.pt
-.env
-"@ | Out-File -FilePath .gitignore -Encoding utf8
-*.pt
-
 test/

@@ -1,11 +1,9 @@
-# Базовый образ с PyTorch на CPU
 FROM intel/intel-extension-for-pytorch:latest
 
 LABEL maintainer="Blind Assistant Team"
 LABEL version="1.0"
 LABEL description="Blind Assistant API Server"
 
-# Установка системных зависимостей
 RUN apt-get update && apt-get install -y \
     libgl1 \
     libglib2.0-0 \
@@ -20,22 +18,17 @@ RUN apt-get update && apt-get install -y \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Рабочая директория
 WORKDIR /app
 
-# Копируем и устанавливаем Python‑зависимости
 COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
-# Копируем проект
 COPY . .
 
-# Создание директории кеша
 RUN mkdir -p /app/audio_cache && \
     chmod 777 /app/audio_cache
 
-# Healthcheck
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
     CMD curl -f http://localhost:5000/test_connection || exit 1
 
